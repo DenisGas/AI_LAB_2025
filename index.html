@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Галерея результатів класифікації тварин</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+      }
+      h1,
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        max-width: 1400px;
+        margin: 40px auto;
+      }
+      .thumb {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        background: white;
+      }
+      .thumb:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+      .thumb img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb p {
+        text-align: center;
+        padding: 10px;
+        margin: 0;
+        background: #3498db;
+        color: white;
+        font-weight: bold;
+      }
+
+      /* Сторінка деталів */
+      .detail-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+      .card {
+        flex: 1;
+        min-width: 400px;
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      .card img {
+        width: 100%;
+        height: auto;
+        border-bottom: 4px solid #3498db;
+      }
+      .card h3 {
+        background: #3498db;
+        color: white;
+        margin: 0;
+        padding: 15px;
+        font-size: 1.5em;
+      }
+      .back {
+        display: block;
+        text-align: center;
+        margin: 30px 0;
+        color: #3498db;
+        font-size: 1.2em;
+        text-decoration: none;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Галерея результатів класифікації тварин</h1>
+
+    <div id="gallery" class="gallery"></div>
+
+    <script>
+      // Завантажуємо лог
+      fetch("results_log.json")
+        .then((response) => response.json())
+        .then((data) => {
+          const gallery = document.getElementById("gallery");
+          data.reverse().forEach((entry, index) => {
+            const thumb = document.createElement("a");
+            thumb.href = `detail.html?index=${data.length - 1 - index}`; // зворотний порядок
+            thumb.className = "thumb";
+            thumb.target = "_blank";
+
+            const img = document.createElement("img");
+            img.src = entry.url;
+            img.alt = "Оригінальне фото";
+
+            const p = document.createElement("p");
+            p.textContent = `${entry.best_class} (${entry.confidence})`;
+
+            thumb.appendChild(img);
+            thumb.appendChild(p);
+            gallery.appendChild(thumb);
+          });
+        })
+        .catch((err) => {
+          document.getElementById("gallery").innerHTML =
+            '<p style="text-align:center;color:red;">Помилка завантаження results_log.json</p>';
+        });
+    </script>
+  </body>
+</html>

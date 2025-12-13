@@ -16,14 +16,9 @@ A simple FastAPI-based web service that classifies images of animals (and other 
 
 ## Installation
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/animal-classifier-api.git
-   cd animal-classifier-api
-   ```
-````
+1. Clone the repository
 
-2. Install dependencies:
+3. Install dependencies:
 
    ```bash
    pip install tensorflow fastapi uvicorn[standard] pillow matplotlib requests numpy
@@ -72,5 +67,7 @@ Enjoy classifying animals! 🐱🐶🦌🐸
 ## Preview
 
 ![alt text](image.png)
+
+link = https://denisgas.github.io/AI_LAB_2025/
 
 `index.html` show all you photo which you send api (flag save = true)

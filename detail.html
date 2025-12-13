@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Деталі класифікації</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        padding: 20px;
+      }
+      .detail-container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+      .card {
+        flex: 1;
+        min-width: 400px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      .card img {
+        width: 100%;
+        height: auto;
+      }
+      .card h3 {
+        background: #3498db;
+        color: white;
+        margin: 0;
+        padding: 15px;
+        font-size: 1.5em;
+      }
+      .back {
+        display: block;
+        text-align: center;
+        margin: 30px 0;
+        font-size: 1.2em;
+        color: #3498db;
+        text-decoration: none;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="detail-container" id="detail"></div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const index = parseInt(params.get("index"));
+
+      fetch("results_log.json")
+        .then((response) => response.json())
+        .then((data) => {
+          const entry = data[index];
+          if (!entry) {
+            document.getElementById("detail").innerHTML =
+              "<h2>Запис не знайдено</h2>";
+            return;
+          }
+
+          const container = document.getElementById("detail");
+          container.innerHTML = `
+                    <h1 style="text-align:center;color:#2c3e50;">Результат класифікації</h1>
+                    <div class="cards">
+                        ${entry.saved_files
+                          .filter((f) => f.includes("solo"))
+                          .map(
+                            (f) => `
+                            <div class="card">
+                                <h3>Solo (просте фото)</h3>
+                                <img src="${f}" alt="Solo">
+                            </div>
+                        `
+                          )
+                          .join("")}
+                        ${entry.saved_files
+                          .filter((f) => f.includes("combo"))
+                          .map(
+                            (f) => `
+                            <div class="card">
+                                <h3>Combo (комбіноване)</h3>
+                                <img src="${f}" alt="Combo">
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                    <a href="${
+                      entry.url
+                    }" style="text-align:center;color:#2c3e50;">Оригінальне фото</a>
+                    <a href="index.html" class="back">← Назад до галереї</a>
+                `;
+        });
+    </script>
+  </body>
+</html>

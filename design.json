@@ -1,0 +1,15 @@
+{
+  "canvas_width": 600,
+  "canvas_height": 600,
+  "margin": 40,
+  "photo_size": 240,
+  "font_title_size": 18,
+  "font_best_size": 35,
+  "font_alt_size": 20,
+  "font_link_size": 10,
+  "bg_color": [255, 255, 255],
+  "text_color": "black",
+  "best_color": "green",
+  "alt_color": "red",
+  "link_color": "blue"
+}
